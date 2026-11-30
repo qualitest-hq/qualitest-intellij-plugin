@@ -115,7 +115,7 @@ public class QualiTestSettings implements PersistentStateComponent<QualiTestSett
      * 关闭后仍会扫描并上传带该注解的字段（例如需要完整对照源码时）。
      */
     public boolean isExcludeJsonIgnoreFields() {
-        return state.excludeJsonIgnoreFields == null || state.excludeJsonIgnoreFields;
+        return state.excludeJsonIgnoreFields;
     }
 
     /** 写入「上传时排除 @JsonIgnore 字段」开关，由设置面板调用 */
@@ -175,11 +175,8 @@ public class QualiTestSettings implements PersistentStateComponent<QualiTestSett
         public String groupTag = QualiTestConstants.DEFAULT_GROUP_TAG;
         public boolean ignoreFirstGroupLevel = false;
         public boolean onlyUploadExplicitGroup = false;
-        /**
-         * 上传时排除 {@code @JsonIgnore} 字段。
-         * 使用 Boolean 以便区分「用户从未配置」与「显式关闭」：null 与 true 均视为开启排除。
-         */
-        public Boolean excludeJsonIgnoreFields = true;
+        /** 上传时排除 {@code @JsonIgnore} 字段（默认开启） */
+        public boolean excludeJsonIgnoreFields = true;
         /**
          * 免登录注解短名或全限定名列表。
          * null 表示尚未配置，读取时按默认名单处理。

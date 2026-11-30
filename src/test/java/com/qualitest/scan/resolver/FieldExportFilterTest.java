@@ -26,18 +26,6 @@ public class FieldExportFilterTest {
     }
 
     /**
-     * 旧版持久化数据可能未写入该字段（null）：应视为开启排除，避免升级后突然上传 accountId 等字段。
-     */
-    @Test
-    public void settingsNullExcludeJsonIgnoreMeansDefaultTrue() {
-        QualiTestSettings.State state = new QualiTestSettings.State();
-        state.excludeJsonIgnoreFields = null;
-        QualiTestSettings settings = new QualiTestSettings();
-        settings.loadState(state);
-        assertTrue(settings.isExcludeJsonIgnoreFields());
-    }
-
-    /**
      * 用户在设置页取消勾选后，应允许带 @JsonIgnore 的字段参与上传。
      */
     @Test
