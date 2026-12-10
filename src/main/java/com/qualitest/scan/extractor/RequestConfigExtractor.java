@@ -43,7 +43,7 @@ public class RequestConfigExtractor implements ApiExtractor {
                 .method(extractMethod(method))
                 .pathParams(extractPathParams(method))
                 .queryParams(extractQueryParams(method))
-                .headerParams(extractDeclaredHeaders(method))
+                .headerParams(extractHeaderParams(method))
                 .cookieParams(List.of())
                 .body(extractBody(method))
                 .build();
@@ -721,7 +721,7 @@ public class RequestConfigExtractor implements ApiExtractor {
      * @param method PSI 方法
      * @return 请求头参数列表
      */
-    private List<ApiParameter> extractDeclaredHeaders(PsiMethod method) {
+    private List<ApiParameter> extractHeaderParams(PsiMethod method) {
         List<ApiParameter> headers = new ArrayList<>();
         if (method == null) {
             return headers;

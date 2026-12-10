@@ -32,7 +32,7 @@ final class RequestParamsCardBuilder {
         RequestConfig requestConfig = api.getRequestConfig();
         List<ApiParameter> pathParams = requestConfig != null ? requestConfig.getPathParams() : null;
         List<ApiParameter> queryParams = requestConfig != null ? requestConfig.getQueryParams() : null;
-        List<ApiParameter> headers = requestConfig != null ? requestConfig.getDeclaredHeaders() : null;
+        List<ApiParameter> headers = requestConfig != null ? requestConfig.getHeaderParams() : null;
         RequestBody body = requestConfig != null ? requestConfig.getBody() : null;
 
         boolean hasParams = (headers != null && !headers.isEmpty()) ||
