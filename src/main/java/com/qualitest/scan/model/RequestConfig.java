@@ -16,12 +16,6 @@ import java.util.List;
 @AllArgsConstructor
 public class RequestConfig {
 
-    public static final int CONFIG_VERSION = 1;
-
-    @SerializedName("configVersion")
-    @Builder.Default
-    private int configVersion = CONFIG_VERSION;
-
     @SerializedName("method")
     private String method;
 
@@ -31,8 +25,11 @@ public class RequestConfig {
     @SerializedName("queryParams")
     private List<ApiParameter> queryParams;
 
-    @SerializedName("declaredHeaders")
-    private List<ApiParameter> declaredHeaders;
+    @SerializedName("headerParams")
+    private List<ApiParameter> headerParams;
+
+    @SerializedName("cookieParams")
+    private List<ApiParameter> cookieParams;
 
     @SerializedName("body")
     private RequestBody body;

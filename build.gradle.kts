@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.qualitest"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
@@ -49,6 +49,10 @@ intellijPlatform {
         }
 
         changeNotes = """
+            <b>1.1.0</b>
+            <ul>
+              <li>契约升级：headerParams / cookieParams、requestValue；移除 configVersion / declaredHeaders；需同版本服务端</li>
+            </ul>
             <b>1.0.0</b>
             <ul>
               <li>Initial release：扫描 Java Controller API 并上传到 QualiTest</li>

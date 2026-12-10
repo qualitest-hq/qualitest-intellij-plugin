@@ -81,7 +81,6 @@ public class ApiClient {
                 .toList();
 
         ApiImportParams params = ApiImportParams.builder()
-                .configVersion(ApiImportParams.CONFIG_VERSION)
                 .uploadType(uploadType)
                 .apiList(items)
                 .build();

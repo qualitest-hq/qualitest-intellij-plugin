@@ -19,12 +19,6 @@ import java.util.List;
 @AllArgsConstructor
 public class ResponseConfig {
 
-    public static final int CONFIG_VERSION = 1;
-
-    @SerializedName("configVersion")
-    @Builder.Default
-    private int configVersion = CONFIG_VERSION;
-
     @SerializedName("responses")
     private List<ResponseItem> responses;
 

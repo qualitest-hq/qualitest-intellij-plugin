@@ -43,7 +43,8 @@ public class RequestConfigExtractor implements ApiExtractor {
                 .method(extractMethod(method))
                 .pathParams(extractPathParams(method))
                 .queryParams(extractQueryParams(method))
-                .declaredHeaders(extractDeclaredHeaders(method))
+                .headerParams(extractDeclaredHeaders(method))
+                .cookieParams(List.of())
                 .body(extractBody(method))
                 .build();
 

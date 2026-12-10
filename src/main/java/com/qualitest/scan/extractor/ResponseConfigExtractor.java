@@ -14,7 +14,7 @@ import java.util.*;
 /**
  * 响应配置提取器：从控制器方法返回类型生成 {@link ResponseConfig}。
  * <p>
- * 产出 {@code configVersion:1} 与 {@code responses[]} 结构；每条含稳定 id、
+ * 产出 {@code responses[]} 结构；每条含稳定 id、
  * httpStatus=200、contentType=json 及由 PSI 推导的 JSON Schema。
  */
 public class ResponseConfigExtractor implements ApiExtractor {
